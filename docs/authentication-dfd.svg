@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-labelledby="title description">
+  <title id="title">User authentication data flow diagram</title>
+  <desc id="description">A browser sends requests through Django URLs and views to authentication services, database models, and templates.</desc>
+  <style>
+    .canvas { fill: #f7fafc; }
+    .node { fill: #ffffff; stroke: #1f2937; stroke-width: 2; }
+    .service { fill: #e8f3f1; stroke: #0f766e; }
+    .store { fill: #fff4df; stroke: #b45309; }
+    .label { fill: #172033; font: 600 18px system-ui, sans-serif; text-anchor: middle; }
+    .small { fill: #526070; font: 14px system-ui, sans-serif; text-anchor: middle; }
+    .flow { fill: none; stroke: #0f766e; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 10 12; animation: move 1.8s linear infinite; }
+    .return { stroke: #b45309; animation-direction: reverse; }
+    @keyframes move { to { stroke-dashoffset: -44; } }
+    @media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
+  </style>
+  <rect class="canvas" width="1100" height="520" rx="18"/>
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/></marker>
+  </defs>
+  <path class="flow" marker-end="url(#arrow-teal)" d="M190 150 H300"/>
+  <path class="flow" marker-end="url(#arrow-teal)" d="M490 150 H610"/>
+  <path class="flow" marker-end="url(#arrow-teal)" d="M800 150 H910"/>
+  <path class="flow return" marker-end="url(#arrow-amber)" d="M910 245 H800"/>
+  <path class="flow return" marker-end="url(#arrow-amber)" d="M610 245 H490"/>
+  <path class="flow return" marker-end="url(#arrow-amber)" d="M300 245 H190"/>
+  <path class="flow" marker-end="url(#arrow-teal)" d="M705 205 V350"/>
+  <path class="flow return" marker-end="url(#arrow-amber)" d="M610 400 H490"/>
+  <rect class="node" x="35" y="110" width="155" height="90" rx="12"/>
+  <rect class="node service" x="300" y="110" width="190" height="90" rx="12"/>
+  <rect class="node service" x="610" y="110" width="190" height="90" rx="12"/>
+  <rect class="node store" x="910" y="110" width="155" height="90" rx="12"/>
+  <rect class="node store" x="610" y="350" width="190" height="90" rx="12"/>
+  <rect class="node" x="300" y="350" width="190" height="90" rx="12"/>
+  <text class="label" x="112" y="150">Browser</text><text class="small" x="112" y="175">forms and pages</text>
+  <text class="label" x="395" y="150">URL Router</text><text class="small" x="395" y="175">named paths</text>
+  <text class="label" x="705" y="150">Django Views</text><text class="small" x="705" y="175">request logic</text>
+  <text class="label" x="987" y="150">Auth Service</text><text class="small" x="987" y="175">sessions</text>
+  <text class="label" x="705" y="390">SQLite + ORM</text><text class="small" x="705" y="415">users and profiles</text>
+  <text class="label" x="395" y="390">Templates</text><text class="small" x="395" y="415">HTML response</text>
+  <text class="small" x="245" y="138">request</text><text class="small" x="550" y="138">dispatch</text><text class="small" x="855" y="138">authenticate</text>
+  <text class="small" x="855" y="232">session result</text><text class="small" x="550" y="232">render</text><text class="small" x="245" y="232">response</text>
+  <text class="small" x="755" y="285">query / save</text><text class="small" x="550" y="385">context</text>
+</svg>
